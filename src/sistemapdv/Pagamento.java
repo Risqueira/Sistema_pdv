@@ -1,8 +1,7 @@
-
 package sistemapdv;
 
-
 public class Pagamento {
+
     private int nPagamento;
     private double valorVenda;
     private String modalidade;
@@ -15,7 +14,7 @@ public class Pagamento {
         this.modalidade = modalidade;
         this.statusTransacao = statusTransacao;
     }
-    
+
     //getters e setters
     public int getnPagamento() {
         return nPagamento;
@@ -48,20 +47,32 @@ public class Pagamento {
     public void setStatusTransacao(boolean statusTransacao) {
         this.statusTransacao = statusTransacao;
     }
-    
+
     //metodos
-    public void realizarPagamento(){
-        if(valorVenda <= 0){
-            System.out.println("Pagamento invalido");
-        }else{
-            System.out.println("Pagamento realizado com sucesso!");
-            
+    public void realizarPagamento() {
+        if (modalidade == null || modalidade.isEmpty()) {
+            System.out.println("Informe uma modalidade de pagamento");
+            return;
         }
+
+        if (valorVenda <= 0) {
+            System.out.println("Pagamento invalido");
+            return;
+        }
+
+        statusTransacao = true;
+        System.out.println("Pagamento realizado com sucesso");
     }
-    public void mostrarPagamento(){
+
+    public void mostrarPagamento() {
         System.out.println("Número da venda: " + nPagamento);
         System.out.println("Valor da venda: " + valorVenda);
         System.out.println("Modalidade: " + modalidade);
-        System.out.println("Status da transação: " + statusTransacao);
+        if (statusTransacao == true) {
+            System.out.println("Status da transação: APROVADO");
+        } else {
+            System.out.println("Status da transação: NEGADO");
+        }
+
     }
 }

@@ -32,6 +32,11 @@ public class Caixa extends Funcionario{
     @Override
     public void mostrarDados(){
         super.mostrarDados();
-        
+        if(status == true){
+            System.out.println("Status: Aberto");
+        }else{
+             System.out.println("Status: Fechado");
+        }
+
     }
 }
