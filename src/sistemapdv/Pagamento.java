@@ -4,15 +4,15 @@ public class Pagamento {
 
     private int nPagamento;
     private double valorVenda;
-    private String modalidade;
+    private int modalidade;
     private boolean statusTransacao;
 
     //construtor
-    public Pagamento(int nPagamento, double valorVenda, String modalidade, boolean statusTransacao) {
+    public Pagamento(int nPagamento, double valorVenda, int modalidade, boolean statusTransacao) {
         this.nPagamento = nPagamento;
         this.valorVenda = valorVenda;
         this.modalidade = modalidade;
-        this.statusTransacao = statusTransacao;
+        this.statusTransacao = false;
     }
 
     //getters e setters
@@ -24,7 +24,7 @@ public class Pagamento {
         return valorVenda;
     }
 
-    public String getModalidade() {
+    public int getModalidade() {
         return modalidade;
     }
 
@@ -40,7 +40,7 @@ public class Pagamento {
         this.valorVenda = valorVenda;
     }
 
-    public void setModalidade(String modalidade) {
+    public void setModalidade(int modalidade) {
         this.modalidade = modalidade;
     }
 
@@ -50,8 +50,8 @@ public class Pagamento {
 
     //metodos
     public void realizarPagamento() {
-        if (modalidade == null || modalidade.isEmpty()) {
-            System.out.println("Informe uma modalidade de pagamento");
+        if (modalidade <= 0) {
+            System.out.println("Informe a modalidade do pagamento correta");
             return;
         }
 
@@ -67,7 +67,16 @@ public class Pagamento {
     public void mostrarPagamento() {
         System.out.println("Número da venda: " + nPagamento);
         System.out.println("Valor da venda: " + valorVenda);
-        System.out.println("Modalidade: " + modalidade);
+
+        switch (modalidade) {
+            case 1:
+                System.out.println("Modalidade: Dinheiro");
+                break;
+            default:
+                System.out.println("Modalidade: PIX");
+                break;
+        }
+
         if (statusTransacao == true) {
             System.out.println("Status da transação: APROVADO");
         } else {
