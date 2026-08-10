@@ -6,7 +6,7 @@ public class SistemaPDV {
 
     public static void main(String[] args) {
         Loja loja = new Loja();
-
+        Pagamento pagamento = null;
         Scanner ler = new Scanner(System.in);
         int opcao;
 
@@ -91,7 +91,13 @@ public class SistemaPDV {
                     break;
 
                 case 3:
-                    System.out.println("Realizar pagamento");
+
+                    System.out.println("Digite a modalidade desejada para pagamento:");
+                    System.out.println("1 - PIX");
+                    System.out.println("2 - BOLETO");
+                    System.out.println("3 - CARTÃO");
+
+                    int modalidade = ler.nextInt();
 
                     System.out.println("Número do pagamento: ");
                     int numeroPagamento = ler.nextInt();
@@ -99,28 +105,111 @@ public class SistemaPDV {
                     System.out.println("Valor da venda: ");
                     double valorVenda = ler.nextDouble();
 
-                    System.out.println("Digite a modalidade:");
-                    System.out.println("1 - Dinheiro");
-                    System.out.println("2 - Pix");
-                    int modalidade = ler.nextInt();
+                    switch (modalidade) {
+                        case 1:
+                            System.out.println("Digite a chave PIX:");
+                            ler.nextLine();
+                            String chavePix = ler.nextLine();
 
-                    boolean statusTransacao = false;
+                            pagamento = new Pix(
+                                    numeroPagamento, valorVenda, false, chavePix);
+                            break;
 
-                    Pagamento pagamento = new Pagamento(
-                            numeroPagamento, valorVenda,
-                            modalidade, statusTransacao
-                    );
+                        case 2:
+                            ler.nextLine();
+                            System.out.println("Digite o codigo de barras: ");
+                            String codigoBarras = ler.nextLine();
 
-                    pagamento.realizarPagamento();
-                    loja.cadastroPagamentos(pagamento);
+                            pagamento = new Boleto(
+                                    numeroPagamento, valorVenda, false, codigoBarras);
+                            break;
+
+                        case 3:
+                            System.out.println("Digite o tipo do cartão:");
+                            System.out.println("1 - Debito");
+                            System.out.println("2 - Credito");
+                            int tipoCartao = ler.nextInt();
+
+                            ler.nextLine();
+
+                            System.out.println("Número do cartão:");
+                            String numeroCartao = ler.nextLine();
+
+                            System.out.println("Nome do titular:");
+                            String nomeTitular = ler.nextLine();
+
+                            System.out.println("Bandeira:");
+                            String bandeira = ler.nextLine();
+
+                            System.out.println("Código de segurança (CVV):");
+                            String cvv = ler.nextLine();
+
+                            // DÉBITO
+                            if (tipoCartao == 1) {
+
+                                System.out.println("Saldo disponível:");
+                                double saldoDisponivel = ler.nextDouble();
+
+                                ler.nextLine();
+
+                                System.out.println("Senha do cartão:");
+                                String senha = ler.nextLine();
+
+                                pagamento = new CartaoDebito(
+                                        numeroPagamento, valorVenda, false,
+                                        numeroCartao, nomeTitular, bandeira,
+                                        cvv, saldoDisponivel, senha
+                                );
+                            } else if (tipoCartao == 2) {
+                                System.out.println("Digite a opçao:");
+                                System.out.println("1 - A avista");
+                                System.out.println("2 - Parcelado");
+                                int opcaoCredito = ler.nextInt();
+
+                                System.out.println("Limite disponivel:");
+                                double limiteDisponivel = ler.nextDouble();
+
+                                if (opcaoCredito == 1) {
+                                    pagamento = new CartaoCredito(
+                                            numeroPagamento, valorVenda, false, numeroCartao,
+                                            nomeTitular, bandeira, cvv, limiteDisponivel);
+
+                                } else if (opcaoCredito == 2) {
+                                    System.out.println("Quantidade de parcelas:");
+                                    int quantidadeParcelas = ler.nextInt();
+
+                                    pagamento = new CartaoCredito(
+                                            numeroPagamento, valorVenda, false, numeroCartao,
+                                            nomeTitular, bandeira, cvv, limiteDisponivel, quantidadeParcelas);
+                                } else {
+                                    System.out.println("Opcao invalida");
+                                }
+                            } else {
+                                System.out.println("Tipo do cartão invalido");
+                            }
+                            break;
+
+                        default:
+                            System.out.println("Modalidade invalida");
+                            break;
+                    }
+
+                    if (pagamento != null) {
+                        pagamento.realizarPagamento();
+                        loja.cadastroPagamentos(pagamento);
+                    }
                     break;
 
                 case 4:
+                    System.out.println("---------------------");
                     System.out.println("Lista de funcionarios");
+                    System.out.println("----------------------");
                     loja.listarFuncioanario();
                     break;
                 case 5:
+                    System.out.println("----------------------");
                     System.out.println("Listar pagamentos");
+                    System.out.println("----------------------");
                     loja.listarPagamento();
                     break;
                 case 6:
