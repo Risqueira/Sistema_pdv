@@ -44,6 +44,7 @@ public class Pagamento {
             System.out.println("Pagamento invalido");
             return;
         }
+
         statusTransacao = true;
         System.out.println("Pagamento realizado com sucesso");
     }

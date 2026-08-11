@@ -51,12 +51,35 @@ public class Loja {
 
         if (pagamentos.isEmpty()) {
             System.out.println("Não há pagamentos cadastrados!");
-            return;
         }
 
         for (Pagamento pagamento : pagamentos) {
             pagamento.mostrarPagamento();
             System.out.println("----------------");
         }
+    }
+
+    //Relatorios de vendas do gerente
+    public void relatorio() {
+        double totalVenda = 0;
+
+        System.out.println("---------------------");
+        System.out.println("Relatorio de vendas");
+        System.out.println("---------------------");
+
+        if (pagamentos.isEmpty()) {
+            System.out.println("Não nenhum registro de venda");
+        }
+
+        for (Pagamento pagamento : pagamentos) {
+            System.out.println("------------------------------");
+            System.out.println("Número do pagamento: " + pagamento.getnPagamento());
+            System.out.println("Valor da venda: R$ " + pagamento.getValorVenda());
+
+            totalVenda = totalVenda + pagamento.getValorVenda();
+            
+            System.out.println("Valor total do dia: " + totalVenda);
+        }
+
     }
 }

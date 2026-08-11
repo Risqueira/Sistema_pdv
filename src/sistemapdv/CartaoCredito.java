@@ -47,7 +47,9 @@ public class CartaoCredito extends Cartao {
     public void setQuantidadeParcela(int quantidadeParcela) {
         this.quantidadeParcela = quantidadeParcela;
     }
-
+    
+    //metodos
+    
     @Override
     public void realizarPagamento() {
         if (getValorVenda() <= 0) {

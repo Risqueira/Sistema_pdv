@@ -10,7 +10,8 @@ public class Cartao extends Pagamento {
     private String nomeTitular;
     private String bandeira;
     private String cvv;
-
+    
+    //Construtor
     public Cartao(int nPagamento, double valorVenda, boolean statusTransacao,
             String numeroCartao, String nomeTitular, String bandeira, String cvv) {
         super(nPagamento, valorVenda, statusTransacao);
@@ -19,7 +20,8 @@ public class Cartao extends Pagamento {
         this.bandeira = bandeira;
         this.cvv = cvv;
     }
-
+    
+    //Getters e setters
     public String getNumeroCartao() {
         return numeroCartao;
     }
@@ -51,6 +53,8 @@ public class Cartao extends Pagamento {
     public void setCvv(String cvv) {
         this.cvv = cvv;
     }
+    
+    //metodos
     
     public void validarCartao() {
         if (numeroCartao == null || numeroCartao.trim().isEmpty()) {

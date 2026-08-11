@@ -8,11 +8,13 @@ public class Pix extends Pagamento{
     
     private String chavePix;
     
+    //Construtor
     public Pix(int nPagamento, double valorVenda, boolean statusTransacao, String chavePix) {
         super(nPagamento, valorVenda, statusTransacao);
         this.chavePix = chavePix;
     }
-
+    
+    //getters e setters
     public String getChavePix() {
         return chavePix;
     }
@@ -21,6 +23,7 @@ public class Pix extends Pagamento{
         this.chavePix = chavePix;
     }
     
+    //Metodos
     @Override
     public void realizarPagamento(){
         if (getValorVenda() <= 0) {

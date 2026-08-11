@@ -7,10 +7,10 @@ public class OperadorCaixa extends Funcionario {
 
     //construtor
     public OperadorCaixa(int id, String nome, String cpf, double salario, String cargo,
-    int numeroCaixa,boolean status) {
-        super(id, nome, cpf, salario, cargo);
+            int numeroCaixa, boolean status, String login, String senhaUsu) {
+        super(id, nome, cpf, salario, cargo, login, senhaUsu);
         this.numeroCaixa = numeroCaixa;
-        this.status = false;        
+        this.status = false;
     }
 
     //getters e setters
@@ -32,13 +32,22 @@ public class OperadorCaixa extends Funcionario {
 
     //metodos
     public void abrirCaixa() {
-        status = true;
-        System.out.println("Caixa aberto");
+        if (status == true) {
+            System.out.println("Caixa já está aberto");
+        } else {
+            System.out.println("Caixa foi aberto");
+            status = true;
+        }
+
     }
 
     public void fecharCaixa() {
-        status = false;
-        System.out.println("Caixa fechado");
+        if (status == false) {
+            System.out.println("Caixa já está fechado");
+        } else {
+            System.out.println("Caixa foi fechado");
+            status = false;
+        }
     }
 
     @Override
@@ -50,7 +59,6 @@ public class OperadorCaixa extends Funcionario {
         } else {
             System.out.println("Status: Fechado");
         }
-        
 
     }
 }

@@ -8,6 +8,7 @@ public class Boleto extends Pagamento {
 
     private String codigoBarras;
 
+    //Construtor
     public Boleto(int nPagamento, double valorVenda,
             boolean statusTransacao, String codigoBarras) {
         super(nPagamento, valorVenda, statusTransacao);
@@ -21,7 +22,9 @@ public class Boleto extends Pagamento {
     public void setCodigoBarras(String barraCodigo) {
         this.codigoBarras = barraCodigo;
     }
-
+    
+    //metodos
+    
     @Override
     public void realizarPagamento() {
         if (getValorVenda() <= 0) {

@@ -8,7 +8,9 @@ public class CartaoDebito extends Cartao {
 
     private double saldoDisponivel;
     private String senha;
-
+    
+    
+    //Construtores
     public CartaoDebito(int nPagamento, double valorVenda, boolean statusTransacao,
             String numeroCartao, String nomeTitular, String bandeira, String cvv,
             double saldoDisponivel, String senha) {
@@ -17,6 +19,7 @@ public class CartaoDebito extends Cartao {
         this.senha = senha;
     }
 
+    //getters e setters
     public double getSaldoDisponivel() {
         return saldoDisponivel;
     }
@@ -33,6 +36,7 @@ public class CartaoDebito extends Cartao {
         this.senha = senha;
     }
 
+    //metodos
     @Override
     public void realizarPagamento() {
 
